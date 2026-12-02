@@ -1,71 +1,81 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="A simple workspace for creating and managing reviews."
-    >
+
+    <meta name="description" content="A simple workspace for creating and managing reviews.">
+
     <title>Live Reviews</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="http://localhost:3000/socket.io/socket.io.js" defer></script>
-    <script src="./list.js" defer></script>
-  </head>
-  <body>
+
+    <link rel="stylesheet" href="/styles.css">
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/list.js" defer></script>
+</head>
+
+<body>
     <header class="site-header">
-      <a class="brand" href="./index.html" aria-label="Live Reviews home">
-        <span class="brand-mark" aria-hidden="true">LR</span>
-        <span>Live Reviews</span>
-      </a>
-      <span class="header-note">A little space for thoughtful feedback</span>
+        <a class="brand" href="/" aria-label="Live Reviews home">
+            <span class="brand-mark" aria-hidden="true">LR</span>
+            <span>Live Reviews</span>
+        </a>
+
+        <span class="header-note">A little space for thoughtful feedback</span>
     </header>
 
     <main class="page-shell">
-      <section class="page-heading">
-        <div>
-          <p class="eyebrow">Your workspace</p>
-          <h1>Reviews, at a glance.</h1>
-          <p class="page-description">
-            Keep useful feedback, recommendations, and little discoveries all in one place.
-          </p>
-        </div>
-        <a class="button button-primary" href="./new.html">
-          <span class="button-icon" aria-hidden="true">+</span>
-          Create review
-        </a>
-      </section>
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">Your workspace</p>
+                <h1>Reviews, at a glance.</h1>
 
-      <section class="table-card">
-        <div class="card-heading">
-          <h2>Recent reviews</h2>
-          <span class="demo-label">Live reviews</span>
-        </div>
-        <p class="loading-message" id="realtime-status" role="status" aria-live="polite" hidden></p>
-        <p class="loading-message" id="status-message" role="status" aria-live="polite">
-          Loading reviews...
-        </p>
-        <div class="table-scroll">
-          <table class="review-table">
-            <thead>
-              <tr>
-                <th scope="col">#</th>
-                <th scope="col">Title</th>
-                <th scope="col">Content</th>
-                <th scope="col">Date-time</th>
-                <th scope="col">Edit</th>
-                <th scope="col">Delete</th>
-              </tr>
-            </thead>
-            <tbody id="review-list"></tbody>
-          </table>
-        </div>
-      </section>
+                <p class="page-description">
+                    Keep useful feedback, recommendations, and little discoveries all in one place.
+                </p>
+            </div>
+
+            <a class="button button-primary" href="/new.html">
+                <span class="button-icon" aria-hidden="true">+</span>
+                Create review
+            </a>
+        </section>
+
+        <section class="table-card">
+            <div class="card-heading">
+                <h2>Recent reviews</h2>
+                <span class="demo-label">Live reviews</span>
+            </div>
+
+            <p id="realtime-status" class="loading-message" role="status" aria-live="polite" hidden></p>
+
+            <p id="status-message" class="loading-message" role="status" aria-live="polite">
+                Loading reviews...
+            </p>
+
+            <div class="table-scroll">
+                <table class="review-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Content</th>
+                            <th scope="col">Date-time</th>
+                            <th scope="col">Edit</th>
+                            <th scope="col">Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="review-list"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-      <span>Live Reviews</span>
-      <span>Thoughtful feedback, kept together.</span>
+        <span>Live Reviews</span>
+        <span>Thoughtful feedback, kept together.</span>
     </footer>
-  </body>
+</body>
 </html>

@@ -27,7 +27,7 @@ if (-not (Test-Path .env)) {
 }
 ```
 
-Edit `backend/.env` and configure the following environment variables:
+Edit `backend/.env` and set the MongoDB connection string and backend port:
 
 ```env
 PORT=3000
@@ -50,7 +50,17 @@ For automatic restarts during development, use `nodemon app.js` if nodemon is in
 
 ### Run the frontend
 
-Open `frontend/index.html` with Visual Studio Code's Live Server. The frontend is served separately from the backend; the backend permits requests from local `localhost` and `127.0.0.1` origins.
+Open `frontend/index.html` with Visual Studio Code's Live Server, or use another static file server that serves the frontend from `localhost` or `127.0.0.1`. The backend accepts requests only from those local origins.
+
+### API Endpoints
+
+The backend API is available at `http://localhost:3000/api/reviews`:
+
+- `GET /api/reviews` — list all reviews
+- `GET /api/reviews/:id` — get one review
+- `POST /api/reviews` — create a review
+- `PUT /api/reviews/:id` — update a review
+- `DELETE /api/reviews/:id` — delete a review
 
 ### Use the application
 

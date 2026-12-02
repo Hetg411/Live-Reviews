@@ -1,48 +1,66 @@
+require('dotenv').config();
 const express = require('express');
+const path = require('node:path');
+const { Server } = require('socket.io');
+
 const reviewRoutes = require('./routes/reviewRoutes');
+const connectDatabase = require('./database/connection');
 
 const app = express();
 
-app.use((req, res, next) => {
-  const origin = req.get('Origin');
-  const isLocalOrigin = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin || '');
-
-  if (isLocalOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  }
-
-  if (req.method === 'OPTIONS') {
-    return res.sendStatus(204);
-  }
-
-  return next();
-});
+// Middleware
 app.use(express.json());
+
+// API routes
 app.use('/api/reviews', reviewRoutes);
-app.use((req, res) => {
-  return res.status(404).json({ message: 'Route not found.' });
-});
-app.use((error, req, res, next) => {
-  if (res.headersSent) {
-    return next(error);
-  }
 
-  if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
-    return res.status(400).json({ message: 'Invalid JSON request body.' });
-  }
+// Serve frontend files
+app.use(express.static(path.join(__dirname, '../frontend')));
 
-  console.error(error);
-  return res.status(500).json({ message: 'Internal server error.' });
+// Handle invalid routes
+app.use(function (req, res) {
+    res.status(404).json({
+        message: 'Route not found.'
+    });
 });
 
-module.exports = app;
+// Global error handler
+// Global error handler
+app.use(function (error, req, res, next) {
+    console.error(error);
 
-if (require.main === module) {
-  require('./server').startServer().catch((error) => {
-    console.error('Failed to start server:', error.message);
-    process.exitCode = 1;
-  });
-}
+    res.status(500).json({
+        message: 'Internal server error.'
+    });
+});
+
+// Connect to MongoDB
+connectDatabase()
+    .then(function () {
+        console.log('Database connected successfully');
+
+        // Start server
+        const PORT = 3000;
+
+        const server = app.listen(PORT, function () {
+            console.log('Server running on port ' + PORT);
+        });
+
+        // Initialize Socket.IO
+        const io = new Server(server);
+
+        // Make Socket.IO available to controllers
+        app.set('io', io);
+
+        // Socket.IO events
+        io.on('connection', function (socket) {
+            console.log('User connected:', socket.id);
+
+            socket.on('disconnect', function () {
+                console.log('User disconnected:', socket.id);
+            });
+        });
+    })
+    .catch(function (error) {
+        console.error('Database connection failed:', error.message);
+    });
